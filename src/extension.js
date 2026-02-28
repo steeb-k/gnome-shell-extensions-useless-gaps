@@ -20,6 +20,23 @@ import Meta from 'gi://Meta';
 const _handles = [];
 const _windowids_size_change = {};
 
+// GNOME 49 (Mutter 18) removed get_maximized() and changed unmaximize() to take no args.
+// Detect at module load time which API is available.
+const _hasMutter18Api = !Meta.Window.prototype.get_maximized;
+
+function _getMaximizeFlags(win) {
+  if (_hasMutter18Api)
+    return win.get_maximize_flags();
+  return win.get_maximized();
+}
+
+function _unmaximize(win) {
+  if (_hasMutter18Api)
+    win.unmaximize();
+  else
+    win.unmaximize(Meta.MaximizeFlags.BOTH);
+}
+
 export default class UselessGapsExtension extends Extension {
 
   getRectangles(window) {
@@ -54,8 +71,8 @@ export default class UselessGapsExtension extends Extension {
     const yStart = this.marginTop + rects.workspace.y + this.gapSize;
 
 
-    if (window.get_maximized() === Meta.MaximizeFlags.BOTH){
-      window.unmaximize(Meta.MaximizeFlags.BOTH);
+    if (_getMaximizeFlags(window) === Meta.MaximizeFlags.BOTH){
+      _unmaximize(window);
       window.move_resize_frame(false, xStart, yStart, newWidth, newHeight);
     }
   }
@@ -79,7 +96,7 @@ export default class UselessGapsExtension extends Extension {
       xStart = rects.window.x + rects.window.w - this.marginRight - this.gapSize - newWidth;
     }
 
-    window.unmaximize(Meta.MaximizeFlags.BOTH);
+    _unmaximize(window);
     window.move_resize_frame(false, xStart, yStart, newWidth, newHeight);
   }
 
@@ -93,12 +110,12 @@ export default class UselessGapsExtension extends Extension {
 
     if (change === Meta.SizeChange.MAXIMIZE)
     {
-      if (win.get_maximized() === Meta.MaximizeFlags.BOTH)
+      if (_getMaximizeFlags(win) === Meta.MaximizeFlags.BOTH)
       {
         //  global.log("uselessgaps change","=== Meta.MaximizeFlags.BOTH");
         _windowids_size_change[win.get_id()]="gapmax";
       }
-      else if(win.get_maximized() === Meta.MaximizeFlags.VERTICAL){
+      else if(_getMaximizeFlags(win) === Meta.MaximizeFlags.VERTICAL){
         _windowids_size_change[win.get_id()]="gapvert";
 
       }

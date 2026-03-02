@@ -7,7 +7,7 @@ if [ "$UID" = "0" ]; then
     exit 101
 fi
 
-NAME=useless-gaps\@pimsnel.com
+NAME=smooth-gaps\@steeb-k.github.io
 
 function pack-extension {
 echo "Packing extension..."

@@ -1,21 +1,21 @@
 {
-  "name": "gnome-shell-extensions-useless-gaps",
+  "name": "gnome-shell-extensions-smooth-gaps",
   "version": "1.0.0",
-  "description": "Useless Gaps is a GNOME Shell Extension that displays currently configured Gnome hotkeys in a popup. The popup is activated with <kbd>Super + S</kbd>.",
+  "description": "Add gaps around tiled and maximized windows, with smooth animations",
   "main": "index.js",
   "scripts": {
     "lint": "eslint src"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mipmip/gnome-shell-extensions-useless-gaps.git"
+    "url": "git+https://github.com/steeb-k/gnome-shell-extensions-smooth-gaps.git"
   },
-  "author": "Pim Snel",
-  "license": "MIT",
+  "author": "steeb-k",
+  "license": "GPL-3.0-only",
   "bugs": {
-    "url": "https://github.com/mipmip/gnome-shell-extensions-useless-gaps/issues"
+    "url": "https://github.com/steeb-k/gnome-shell-extensions-smooth-gaps/issues"
   },
-  "homepage": "https://github.com/mipmip/gnome-shell-extensions-useless-gaps#readme",
+  "homepage": "https://github.com/steeb-k/gnome-shell-extensions-smooth-gaps#readme",
   "dependencies": {},
   "devDependencies": {
     "eslint": "^8.1.0"

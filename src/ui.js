@@ -1,17 +1,19 @@
 /*********************************************************************
- * Useless Gaps is Copyright (C) 2021-2024 Pim Snel
+ * Smooth Gaps is based on Useless Gaps
+ * Original work Copyright (C) 2021-2024 Pim Snel
+ * Modifications Copyright (C) 2026 steeb-k
  *
- * Useless Gaps is free software: you can redistribute it and/or modify
+ * Smooth Gaps is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as
- * published by the Free Software Foundation
+ * published by the Free Software Foundation.
  *
- * Useless Gaps is distributed in the hope that it will be useful,
+ * Smooth Gaps is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Useless Gaps.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Smooth Gaps.  If not, see <http://www.gnu.org/licenses/>.
  **********************************************************************/
 
 'use strict';
@@ -19,7 +21,7 @@
 import Gtk from 'gi://Gtk';
 import GObject from 'gi://GObject';
 
-const Uuid = "useless-gaps@pimsnel.com".replace(/[^a-zA-Z]/g, '_');
+const Uuid = "smooth-gaps@steeb-k.github.io".replace(/[^a-zA-Z]/g, '_');
 
 /* exported ListGrid */
 export var ListGrid = GObject.registerClass({

@@ -1,17 +1,19 @@
 /*********************************************************************
- * Useless Gaps is Copyright (C) 2021-2024 Pim Snel
+ * Smooth Gaps is based on Useless Gaps
+ * Original work Copyright (C) 2021-2024 Pim Snel
+ * Modifications Copyright (C) 2026 steeb-k
  *
- * Useless Gaps is free software: you can redistribute it and/or modify
+ * Smooth Gaps is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as
- * published by the Free Software Foundation
+ * published by the Free Software Foundation.
  *
- * Useless Gaps is distributed in the hope that it will be useful,
+ * Smooth Gaps is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Useless Gaps.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Smooth Gaps.  If not, see <http://www.gnu.org/licenses/>.
  **********************************************************************/
 
 import GObject from 'gi://GObject';
@@ -20,18 +22,18 @@ import Gtk from 'gi://Gtk';
 import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 import * as UI from './ui.js'
 
-export default class UselessGapsPrefs extends ExtensionPreferences {
+export default class SmoothGapsPrefs extends ExtensionPreferences {
 
   getPreferencesWidget() {
     const settings = this.getSettings();
-    const widget = new UselessGapsPrefsWidget(settings);
+    const widget = new SmoothGapsPrefsWidget(settings);
     return widget;
   }
 }
 
-const UselessGapsPrefsWidget = new GObject.Class({
+const SmoothGapsPrefsWidget = new GObject.Class({
   Name: 'Shortcuts.Prefs.Widget',
-  GTypeName: 'UselessGapsPrefsWidget',
+  GTypeName: 'SmoothGapsPrefsWidget',
   Extends: Gtk.ScrolledWindow,
 
    _init: function(settings) {
